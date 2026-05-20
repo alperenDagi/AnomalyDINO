@@ -1,4 +1,5 @@
 import argparse
+from html import parser
 import os
 from argparse import ArgumentParser, Action 
 import yaml
@@ -46,7 +47,8 @@ def parse_args():
     parser.add_argument("--eval_segm", default=False, action=argparse.BooleanOptionalAction, help="Evaluate anomaly segmentation performance.")
     parser.add_argument("--device", default='cuda:0')
     parser.add_argument("--warmup_iters", type=int, default=25, help="Number of warmup iterations, relevant when benchmarking inference time.")
-
+    parser.add_argument("--categories", nargs='+', type=str, default=None, help="Optional list of category names to restrict evaluation to (e.g. --categories class_01)")
+   
     parser.add_argument("--tag", help="Optional tag for the saving directory.")
 
     args = parser.parse_args()
@@ -61,6 +63,12 @@ if __name__=="__main__":
     print(f"Requested to repeat the experiments {args.num_seeds} time(s).")
 
     objects, object_anomalies, masking_default, rotation_default = get_dataset_info(args.dataset, args.preprocess, data_path=args.data_root)
+
+     # Optionally restrict to a subset of categories (useful for quick debugging)
+    if args.categories is not None:
+        objects = [o for o in objects if o in args.categories]
+        if len(objects) == 0:
+            raise RuntimeError(f"No matching categories found for --categories {args.categories}")
 
     # set CUDA device
     os.environ["CUDA_VISIBLE_DEVICES"] = str(args.device[-1])

@@ -26,7 +26,7 @@ def get_test_gt_map(object_name, anomaly_type, img_nr, experiment, data_root, da
 
     # ground truth
     if not good:
-        gt_path = f"{data_root}/{object_name}/ground_truth/{anomaly_type}/{img_nr}" + ("_mask.png" if dataset == "MVTec" else ".png")
+        gt_path = f"{data_root}/{object_name}/ground_truth/{anomaly_type}/{img_nr}" + ("_mask.png" if dataset in ("MVTec", "ADL") else ".png")
         gt_mask = cv2.imread(gt_path, cv2.IMREAD_GRAYSCALE)
     
     # load patch distances for test sample

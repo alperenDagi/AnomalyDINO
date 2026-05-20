@@ -47,14 +47,13 @@ def parse_dataset_files(object_name, dataset_base_dir, anomaly_maps_dir, dataset
 
         # Get paths to all test images in the dataset for this subdir.
         test_images = [path.splitext(file)[0]
-                       for file
-                       in listdir(path.join(test_dir, subdir))
-                       if path.splitext(file)[1] == ('.png' if dataset == "MVTec" else '.JPG')]
+                    for file in listdir(path.join(test_dir, subdir))
+                    if path.splitext(file)[1] == ('.png' if dataset in ("MVTec", "ADL") else '.JPG')]
 
         # If subdir is not 'good', derive corresponding GT names.
         if subdir != 'good':
             gt_filenames.extend(
-                [path.join(gt_base_dir, subdir, file + '_mask.png' if dataset == "MVTec" else file + '.png')
+                [path.join(gt_base_dir, subdir, file + ('_mask.png' if dataset in ("MVTec", "ADL") else '.png'))
                  for file in test_images])
         else:
             # No ground truth maps exist for anomaly-free images.
@@ -412,6 +411,8 @@ def get_objects_from_dataset(dataset):
         objects = ["bottle", "cable", "capsule", "carpet", "grid", "hazelnut", "leather", "metal_nut", "pill", "screw", "tile", "toothbrush", "transistor", "wood", "zipper"]
     elif dataset == "VisA":
         objects = ["candle", "capsules", "cashew", "chewinggum", "fryum", "macaroni1", "macaroni2", "pcb1", "pcb2", "pcb3", "pcb4", "pipe_fryum"]
+    elif dataset == "ADL":
+        objects = ["class_01", "class_02", "class_03", "class_04", "class_05", "class_06", "class_07", "class_08"]  
     return objects
     
 
