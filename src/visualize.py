@@ -60,7 +60,7 @@ def infer_vmax(exp_path, objects):
 
 def create_sample_plots(experiment_path, anomaly_maps_dir, seed, dataset, data_root):
     # infer objects and anomalies, preprocessing does not matter
-    objects, object_anomalies, _, _ = get_dataset_info(dataset, preprocess = "informed")
+    objects, object_anomalies, _, _ = get_dataset_info(dataset, preprocess = "informed", data_path = data_root)
     # infer vmax for each object
     vmax = infer_vmax(anomaly_maps_dir, objects)
 

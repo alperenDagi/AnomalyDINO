@@ -42,7 +42,9 @@ def parse_dataset_files(object_name, dataset_base_dir, anomaly_maps_dir, dataset
     # List all ground truth and corresponding anomaly images.
     for subdir in listdir(str(test_dir)):
 
-        if not subdir.replace('_', '').isalpha():
+        subdir_path = path.join(test_dir, subdir)
+
+        if not path.isdir(subdir_path):
             continue
 
         # Get paths to all test images in the dataset for this subdir.
